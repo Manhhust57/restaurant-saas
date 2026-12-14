@@ -9,6 +9,7 @@ import KitchenPage from './features/kitchen/KitchenPage';
 import LoginPage from './features/auth/LoginPage';
 import HomePage from './features/home/HomePage';
 import LandingPage from './features/marketing/LandingPage';
+import RealTimeClockPage from './features/esp32/RealTimeClockPage';
 import { MARKETING_PATHS } from './features/marketing/landingContent';
 import { navItemsForRole } from './features/auth/roleAccess';
 import { loadSession, type Session } from './shared/auth/session';
@@ -19,7 +20,9 @@ function isPublicPath(pathname: string) {
         pathname === '/' ||
         MARKETING_PATHS.includes(pathname) ||
         pathname === '/customer' ||
-        pathname.startsWith('/customer/')
+        pathname.startsWith('/customer/') ||
+        pathname === '/esp32/real_time' ||
+        pathname.startsWith('/esp32/')
     );
 }
 
@@ -53,6 +56,7 @@ export default function App() {
     if (pathname === '/kitchen') return <KitchenPage />;
     if (pathname === '/pos') return <PosPage />;
     if (pathname === '/admin') return <MerchantAdminPage />;
+    if (pathname === '/esp32/real_time') return <RealTimeClockPage />;
 
     const management = ['/saas', '/login'].some(
         (path) => pathname === path || pathname.startsWith(`${path}/`),

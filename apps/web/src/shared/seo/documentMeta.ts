@@ -83,6 +83,14 @@ const ROUTE_META: Array<{ match: (path: string) => boolean; meta: DocumentMetaCo
             robots: 'noindex, nofollow',
         },
     },
+    {
+        match: (path) => path === '/esp32/real_time' || path.startsWith('/esp32/'),
+        meta: {
+            title: `Đồng hồ ESP32 MQTT | ${SITE_NAME}`,
+            description: 'Điều khiển đồng hồ realtime ESP32 qua HiveMQ.',
+            robots: 'noindex, nofollow',
+        },
+    },
 ];
 
 function upsertMetaByName(name: string, content: string) {
